@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_PASSWORD: ${PG_ROOT_PASSWORD:?}
+      APP_DB_ROLE: ${POSTGRES_USER:?}
+      PG_PASSWORD: ${PG_PASSWORD:?}
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./database/bootstrap.sql:/docker-entrypoint-initdb.d/10-bootstrap.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=$$PG_PASSWORD psql -h 127.0.0.1 -U $$APP_DB_ROLE -d $$POSTGRES_DB -c 'SELECT 1' >/dev/null"]
+      interval: 3s
+      timeout: 4s
+      retries: 25
+    ports: ["127.0.0.1:15432:5432"]
+volumes:
+  data:

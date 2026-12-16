@@ -1,0 +1,16 @@
+name: "需求 / Feature"
+description: "场景与需求 / Use case and desired outcome"
+body:
+  - type: markdown
+    attributes:
+      value: "请勿公开卡密、配置、地址或安全问题。No secrets, vulnerability details or personal data."
+  - type: textarea
+    id: details
+    attributes:
+      label: "场景与需求 / Use case and desired outcome"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: 版本及环境 / Version and platform

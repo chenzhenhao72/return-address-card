@@ -1,0 +1,10 @@
+{
+  "name": "standalone-address-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.mjs", "samples": "node samples/generate.mjs" },
+  "dependencies": { "fontkit": "2.0.4", "sharp": "0.34.5", "linebreak": "1.1.0" }
+}

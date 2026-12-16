@@ -1,0 +1,31 @@
+name: Isolated checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned dependencies
+        run: for x in web render server; do npm ci --prefix "$x"; done
+      - run: bash qa/run.sh
+      - run: bash qa/production.sh
+      - name: Blank database and local-only browser tests
+        run: |
+          bash scripts/init.sh demo
+          bash scripts/start.sh demo
+          bash scripts/smoke-test.sh demo
+          node qa/batch.mjs
+          node qa/browser.mjs
+          file=$(bash scripts/backup.sh demo)
+          bash scripts/restore.sh --dry-run --file "$file"
+      - run: bash scripts/package.sh
+      - if: always()
+        run: if test -f .env.demo; then bash scripts/stop.sh demo; fi

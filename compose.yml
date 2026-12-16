@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_PASSWORD: ${PG_ROOT_PASSWORD:?}
+      APP_DB_ROLE: ${POSTGRES_USER:?}
+      PG_PASSWORD: ${PG_PASSWORD:?}
+      TZ: ${TZ:-Asia/Shanghai}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./database/bootstrap.sql:/docker-entrypoint-initdb.d/10-bootstrap.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=$$PG_PASSWORD psql -h 127.0.0.1 -U $$APP_DB_ROLE -d $$POSTGRES_DB -c 'SELECT 1' >/dev/null"]
+      interval: 3s
+      timeout: 4s
+      retries: 25
+  app:
+    build: .
+    image: ${APP_IMAGE:?}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "server/health.mjs"]
+      interval: 5s
+      timeout: 6s
+      retries: 12
+    environment:
+      APP_MODE: demo
+      APP_ORIGIN: ${APP_ORIGIN:?}
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-123}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?}"
+      APP_SECRET: ${APP_SECRET:?}
+      CARD_ENCRYPTION_KEY: ${CARD_ENCRYPTION_KEY:?}
+      DATABASE_URL: postgresql://${POSTGRES_USER:?}:${PG_PASSWORD:?}@db:5432/${POSTGRES_DB:?}
+      TZ: ${TZ:-Asia/Shanghai}
+      HOST: 0.0.0.0
+    ports: ["127.0.0.1:${APP_PORT:?}:3000"]
+volumes:
+  data:

@@ -1,0 +1,81 @@
+import {chromium} from '../web/node_modules/playwright-core/index.mjs';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const browser=await chromium.launch({channel:'chrome'});
+const capture=process.argv.includes('--capture');
+try {
+  const context=await browser.newContext({viewport:{width:1320,height:950},permissions:['clipboard-read','clipboard-write']});
+  const page=await context.newPage();
+  page.setDefaultTimeout(9000);
+  const base='http://localhost:18766';
+  const shot=async(name,selector)=>{
+    if(!capture)return;
+    const subject=selector?page.locator(selector):page;
+    await subject.screenshot({path:fileURLToPath(new URL('../docs/images/'+name+'.png',import.meta.url)),
+      mask:[page.locator('code')],maskColor:'#d3dfda',animations:'disabled'});
+  };
+  const login=async origin=>{
+    await page.goto(origin+'/admin');
+    await page.locator('.login input[type=password]').waitFor();
+    if(origin===base)await shot('08-login');
+    await page.fill('input[autocomplete=username]','123');
+    await page.fill('input[type=password]','123');
+    await page.click('.login button');
+    await page.locator('.inventory').waitFor();
+    await page.reload();
+    await page.locator('.inventory').waitFor();
+  };
+  if(process.argv.includes('--dev')){
+    await login('http://localhost:18767');
+    await page.goto('http://localhost:5173/admin');
+    await page.click('.hero button');
+    await login('http://localhost:5173');
+    await page.click('.hero button');
+    console.log('Node + Vite login, reload and logout OK');
+  }
+  await login(base);
+  const form=page.locator('.admin-grid form').first();
+  await form.locator('input').first().fill('3');
+  await form.locator('.primary').click();
+  await page.waitForSelector('.issued-list code');
+  const code=await page.locator('.issued-list code').first().innerText();
+  await shot('09-issue','.admin-grid');
+  await shot('10-list','.inventory');
+  await page.locator('tbody input').first().check();
+  await page.locator('tbody input').nth(1).check();
+  await page.click('.bulk-copy');
+  await page.getByText('已复制 2 张',{exact:false}).waitFor();
+  assert.equal(await page.evaluate(async()=> (await navigator.clipboard.readText()).split('\n').length),2);
+  await page.click('.bulk-revoke');
+  await shot('11-batch','.inventory');
+  await page.click('.batch-confirm .soft');
+  await shot('12-copy','.admin-grid form:last-child');
+  await page.click('.hero button');
+  await page.waitForSelector('.login');
+  await page.goto(base);
+  await page.waitForResponse(r=>r.url().endsWith('/api/copy'),{timeout:1200}).catch(()=>{});
+  await shot('01-home');
+  const first='示例甲 13800000001\n示例市纸飞机区晴空路12号';
+  await page.fill('#paste',first);
+  await shot('02-paste');
+  await page.fill('#paste',first+'\n示例乙 13900000002\n示例市样本区测试路8号');
+  await shot('03-choices');
+  await page.locator('.choices button').first().click();
+  await shot('04-review','form.panel');
+  await page.click('form.panel .primary');
+  await page.waitForSelector('dialog[open]');
+  await shot('05-verify');
+  await page.fill('dialog input',code);
+  const download=page.waitForEvent('download');
+  await page.click('dialog .primary');
+  assert.equal(await (await download).failure(),null);
+  await page.waitForSelector('img.actual');
+  assert.equal(await page.locator('img.actual').evaluate(img=>img.naturalWidth),1200);
+  await shot('06-result','.proof');
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('.proof').scrollIntoViewIfNeeded();
+  await shot('07-mobile');
+  await page.click('.image-trigger');
+  await page.waitForSelector('dialog[open]');
+  console.log('Demo UI: session, batch copy, selection, PNG download, mobile viewer OK');
+} finally {await browser.close()}
