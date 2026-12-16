@@ -32,3 +32,5 @@
 - [fontkit](https://www.npmjs.com/package/fontkit) 2.0.4 · MIT
 - [linebreak](https://www.npmjs.com/package/linebreak) 1.1.0 · MIT
 - [sharp](https://www.npmjs.com/package/sharp) 0.34.5 · Apache-2.0
+
+Third-party UI, trademarks and product imagery visible in the static screenshot and derived examples are not covered by the MIT grant.

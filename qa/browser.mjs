@@ -70,7 +70,7 @@ try {
   await page.click('dialog .primary');
   assert.equal(await (await download).failure(),null);
   await page.waitForSelector('img.actual');
-  assert.equal(await page.locator('img.actual').evaluate(img=>img.naturalWidth),1200);
+  assert.deepEqual(await page.locator('img.actual').evaluate(img=>[img.naturalWidth,img.naturalHeight]),[1179,2556]);
   await shot('06-result','.proof');
   await page.setViewportSize({width:390,height:844});
   await page.locator('.proof').scrollIntoViewIfNeeded();

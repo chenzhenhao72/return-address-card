@@ -50,7 +50,7 @@ temp=$(mktemp "./.env.tmp.XXXXXX")
 trap 'rm -f "$temp"' EXIT
 cat >"$temp" <<CONF
 APP_MODE=$mode
-APP_VERSION=1.0.0
+APP_VERSION=1.0.1
 APP_ORIGIN=$origin
 APP_PORT=$port
 ADMIN_USERNAME=$username
@@ -61,7 +61,7 @@ PG_PASSWORD=$pg
 PG_ROOT_PASSWORD=$pgroot
 APP_SECRET=$appsecret
 CARD_ENCRYPTION_KEY=$cardkey
-APP_IMAGE=return-address-card-$mode:1.0.0
+APP_IMAGE=return-address-card-$mode:1.0.1
 TZ=Asia/Shanghai
 STATIC_DIR=web/dist
 CONF

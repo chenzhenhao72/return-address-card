@@ -2,11 +2,13 @@
 
 [中文](README.md) · English
 
-**MIT · v1.0.0** — Self-hosted edition. Fonts and third-party packages retain their own licenses.
+**MIT · v1.0.1** — Self-hosted edition. Fonts and third-party packages retain their own licenses.
+
+The background is static. Product, countdown and status are illustrative, not evidence of a return.
 
 Turn pasted Chinese contact details into a downloadable, shareable PNG. No author account, database dump or external rendering service.
 
-![Return Address Card](render/samples/short.png)
+<img src="render/samples/short.png" width="320" alt="Return Address Card">
 
 ## Quick start
 

@@ -8,7 +8,7 @@ for(const f of paths) {
   assert.ok(!lstatSync(f).isSymbolicLink()&&/^[a-zA-Z0-9._/-]+$/.test(f),f);
   assert.ok(!/(^|\/)(?:\.env[^/]*|artifacts|evidence|review|backups|private|run|node_modules|dist|\.git)(\/|$)|\.(?:dump|enc|pem|key|p12|log|bundle|bak|tar\.gz|zip)$/i.test(f)||f==='.env.example',f);
   if(/\.(png|otf)$/.test(f)) {
-    assert.match(f,/^(docs\/images\/\d\d-[a-z]+\.png|render\/(assets\/(address-card-base\.png|SourceHanSansSC-Medium\.otf)|samples\/(extension|multiline|short)\.png))$/);
+    assert.match(f,/^(docs\/images\/\d\d-[a-z]+\.png|render\/(assets\/(edited-page-base\.png|SourceHanSansSC-Medium\.otf)|samples\/(extension|multiline|short)\.png))$/);
     continue;
   }
   const text=readFileSync(f,'utf8');

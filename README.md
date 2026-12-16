@@ -2,11 +2,11 @@
 
 中文 · [English](README.en.md)
 
-**MIT 开源 · v1.0.0 · 完整自部署版** ｜ [本机试用](#快速启动) · [服务器安装](docs/zh-CN/DEPLOY.md) · [备份恢复](docs/zh-CN/BACKUP_RESTORE.md)
+**MIT 开源 · v1.0.1 · 完整自部署版** ｜ [本机试用](#快速启动) · [服务器安装](docs/zh-CN/DEPLOY.md) · [备份恢复](docs/zh-CN/BACKUP_RESTORE.md)
 
 将零散收件信息整理成可保存、分享的中文 PNG 地址卡。无需作者账号、生产数据库或外部图片服务。
 
-![Return Address Card](render/samples/short.png)
+<img src="render/samples/short.png" width="320" alt="Return Address Card">
 
 ## 快速启动
 
@@ -33,7 +33,7 @@ bash scripts/smoke-test.sh demo
 
 1. 访问 [管理页](http://localhost:18766/admin)，用上面的本机演示账号登录，创建一张有效期 60 分钟的卡，复制卡密。
 2. 打开[首页](http://localhost:18766)，粘贴示例：`示例甲，13800000001，示例市样本路1号`。核对识别结果，尤其是分机号和门牌号。
-3. 点击生成，输入卡密。浏览器会收到一张 1200 × 800 的 PNG。手机若未自动下载，可在预览中保存原图。地址最多三行，超出时请精简后重试。
+3. 点击生成，输入卡密。浏览器会收到一张 1179 × 2556 的 PNG。手机若未自动下载，可在预览中保存原图。地址最多三行，超出时请精简后重试。
 4. 回到后台检查激活状态，撤销测试卡。需要暂停服务时执行 `bash scripts/stop.sh demo`，下次执行 `bash scripts/start.sh demo`，原数据库卷仍保留。
 
 ### 选哪种部署方式？
@@ -46,7 +46,7 @@ bash scripts/smoke-test.sh demo
 
 **数据流**：Vue 在本地解析文本；点击生成时（包括首次验证前）会把收件信息发给自己的 Node.js 服务。服务校验卡密，用 Fontkit 排版、Sharp 合成 PNG。PostgreSQL 保存卡密、批次、会话摘要和文案，不保存姓名、电话、地址或图片，也没有收件记录查询接口。请勿在反向代理中记录请求体。
 
-**与线上版本的区别**：本仓库使用独立的原创卡片，不复刻平台订单页面，不连接现有站点。请从空库启动，不要接入其他版本的业务库。示例账号不是生产凭据。
+**与线上版本的区别**：背景为静态示例，商品、退货状态和倒计时与实际订单无关。生成图标明“地址已编辑 · 非平台凭证”，不连接任何订单系统。请从空库启动，不要接入其他版本的业务库。示例账号不是生产凭据。
 
 ## 项目预览
 
@@ -79,7 +79,7 @@ bash scripts/smoke-test.sh demo
 - [使用教程](docs/zh-CN/USER_GUIDE.md)
 - [后台操作](docs/zh-CN/ADMIN_GUIDE.md)
 - [卡密与重试](docs/zh-CN/CARD_SYSTEM.md)
-- [原创模板与字体](docs/zh-CN/RENDERER.md)
+- [整页模板与字体](docs/zh-CN/RENDERER.md)
 - [架构与数据流](docs/zh-CN/ARCHITECTURE.md)
 - [备份与恢复](docs/zh-CN/BACKUP_RESTORE.md)
 - [升级与回滚](docs/zh-CN/UPGRADE.md)
@@ -92,6 +92,6 @@ bash scripts/smoke-test.sh demo
 
 ## 许可与免责声明
 
-原创代码、文档与模板采用 [MIT](LICENSE)，思源黑体沿用 [OFL 1.1](render/assets/LICENSE.txt)，其他依赖见[第三方声明](THIRD_PARTY_NOTICES.md) · 寄件前请人工核对信息。生成图片仅供个人整理，不代表平台凭证。
+原创代码与文档采用 [MIT](LICENSE)，思源黑体沿用 [OFL 1.1](render/assets/LICENSE.txt)，其他依赖见[第三方声明](THIRD_PARTY_NOTICES.md) · 寄件前请人工核对信息。生成图片仅供个人整理，不代表平台凭证。
 
 [OSI](https://opensource.org/osd) · [GitHub Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)

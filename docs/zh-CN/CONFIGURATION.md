@@ -7,7 +7,7 @@
 | 配置或症状 | 说明 |
 |---|---|
 | APP_MODE | demo / development / production；容器固定模式 |
-| APP_VERSION · APP_IMAGE | 备份版本 1.0.0；本机构建镜像按模式分名 |
+| APP_VERSION · APP_IMAGE | 备份版本 1.0.1；本机构建镜像按模式分名 |
 | APP_ORIGIN · APP_PORT | 精确来源，无尾斜线；本机 18766/18767，生产只用 HTTPS，忽略端口变量 |
 | ADMIN_USERNAME | 默认字符串 123，最长 128 |
 | ADMIN_PASSWORD | 本机 123；生产 16–1024 位，字母、数字和 `_.,:@%+=!?/-`，拒绝常见占位值 |

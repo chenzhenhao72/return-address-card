@@ -32,3 +32,5 @@
 - [fontkit](https://www.npmjs.com/package/fontkit) 2.0.4 · MIT
 - [linebreak](https://www.npmjs.com/package/linebreak) 1.1.0 · MIT
 - [sharp](https://www.npmjs.com/package/sharp) 0.34.5 · Apache-2.0
+
+静态背景截图及衍生示例中出现的第三方界面、商标和商品图不包含在本项目的 MIT 授权中。

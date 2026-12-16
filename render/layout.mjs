@@ -4,10 +4,10 @@ import LineBreaker from 'linebreak';
 
 const font = openSync(fileURLToPath(new URL('./assets/SourceHanSansSC-Medium.otf', import.meta.url)));
 const segmenter = new Intl.Segmenter('zh-Hans', { granularity: 'grapheme' });
-export const heading = '退件地址信息 · 用户整理';
+const heading = '地址已编辑 · 非平台凭证';
 const fields = ['address', 'name', 'phone'];
-export const width = 1200, height = 800;
-const right = 1074, leading = 58;
+export const width = 1179, height = 2556;
+const right = 1074, leading = 47;
 const reject = reason => { throw Object.assign(new Error(reason), { statusCode: 422 }); };
 
 export function shape(text, size) {
@@ -21,7 +21,7 @@ export function shape(text, size) {
   const width = Math.max(run.advanceWidth, box.maxX) * scale - left;
   return { run, scale, width, left, above: box.maxY * scale, below: -box.minY * scale };
 }
-const headingShape = shape(heading, 50);
+const headingShape = shape(heading, 40);
 const textWidth = right - 280;
 
 function validate(input) {
@@ -76,14 +76,14 @@ export function layout(input) {
   paragraphs.forEach(p => wrap(p,40,(text,shaped)=>{
     if(rows.length >= 3 || shaped.above > 40 || shaped.below > 7)
       reject('Content exceeds the address panel');
-    rows.push({kind:'address',text,shaped,right,x:280});
+    rows.push({kind:'address',text,shaped,right,x:right-shaped.width});
   }));
-  rows.forEach((row,i)=>{row.baseline=325+i*leading});
+  rows.forEach((row,i)=>{row.baseline=1194+i*leading});
   const contact=name+'，'+phone;
   if(contact.includes('\n')) reject('Contact must fit one row');
   const shaped=shape(contact,39);
   if(shaped.width>textWidth || shaped.above>44 || shaped.below>12)
     reject('Contact exceeds the address panel');
-  rows.push({kind:'contact',text:contact,shaped,right,x:280,baseline:589});
-  return {rows,header:{text:heading,shaped:headingShape,x:222,baseline:160}};
+  rows.push({kind:'contact',text:contact,shaped,right,x:right-shaped.width,baseline:rows.at(-1).baseline+53});
+  return {rows,header:{text:heading,shaped:headingShape,x:right-headingShape.width,baseline:1141}};
 }

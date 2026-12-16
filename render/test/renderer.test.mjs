@@ -14,11 +14,11 @@ test('pinned unmodified Adobe font and accompanying license', async () => {
   assert.equal(createHash('sha256').update(license).digest('hex'), 'fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2');
 });
 for (const [key, input] of Object.entries({ short, multiline, extension })) {
-  test(key + ': lossless ordered layout, left alignment with a single fixed disclosure', () => {
+  test(key + ': lossless ordered layout, right alignment with a single fixed disclosure', () => {
     const { header, rows } = layout(input);
-    assert.equal(header.text, '退件地址信息 · 用户整理');
+    assert.equal(header.text, '地址已编辑 · 非平台凭证');
     assert.ok(header.baseline < rows[0].baseline);
-    assert.equal(header.x, 222);
+    assert.equal(header.x + header.shaped.width, 1074);
     assert.equal(rows.filter(r => r.kind === 'address').map(r => r.text).join(''), input.address.replaceAll('\n', ''));
     assert.equal(rows.at(-1).text, input.name + '，' + input.phone);
     assert.equal(rows.at(-1).kind, 'contact');
@@ -27,20 +27,21 @@ for (const [key, input] of Object.entries({ short, multiline, extension })) {
       assert.ok(!('label' in r));
       assert.equal(r.right, 1074);
       assert.ok(r.x >= 280);
+      assert.equal(r.x + r.shaped.width, 1074);
     }
   });
   test(key + ': actual image preserves annotation and all fixed pixels', async () => {
     const png=await renderPNG(input), {width,height,hasAlpha,format}=await sharp(png).metadata();
-    assert.deepEqual([width,height,hasAlpha,format],[1200,800,false,'png']);
-    const raw=await sharp(png).raw().toBuffer(), base=await sharp(await readFile(new URL('../assets/address-card-base.png',import.meta.url))).raw().toBuffer();
+    assert.deepEqual([width,height,hasAlpha,format],[1179,2556,false,'png']);
+    const raw=await sharp(png).raw().toBuffer(), base=await sharp(await readFile(new URL('../assets/edited-page-base.png',import.meta.url))).raw().toBuffer();
     const ink=(x,y,w,h)=>sharp(png).extract({left:x,top:y,width:w,height:h}).greyscale().raw().toBuffer();
-    assert.ok((await ink(222,108,590,70)).filter(v=>v<120).length>3000);
+    assert.ok((await ink(540,1090,540,65)).filter(v=>v<120).length>3000);
     for(const row of layout(input).rows)
       assert.ok((await ink(280,row.baseline-40,796,48)).some(v=>v<120));
     for(let y=0;y<height;y++) {
       const start=y*width*3, end=start+width*3;
-      if(y<262||y>=622) assert.ok(raw.subarray(start,end).equals(base.subarray(start,end)));
-      else for(const [a,b] of [[start,start+266*3],[start+1096*3,end]])
+      if(y<1090||y>=1356) assert.ok(raw.subarray(start,end).equals(base.subarray(start,end)));
+      else for(const [a,b] of [[start,start+266*3],[start+1083*3,end]])
         assert.ok(raw.subarray(a,b).equals(base.subarray(a,b)));
     }
   });

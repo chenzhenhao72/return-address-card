@@ -7,7 +7,7 @@ The example is not runnable. Each mode uses its own .env.demo, .env.development 
 | Setting or symptom | Guidance |
 |---|---|
 | APP_MODE | demo / development / production; pinned in container |
-| APP_VERSION · APP_IMAGE | Backup version 1.0.0; distinct local image per mode |
+| APP_VERSION · APP_IMAGE | Backup version 1.0.1; distinct local image per mode |
 | APP_ORIGIN · APP_PORT | Exact origin, no trailing slash; local 18766/18767; production HTTPS ignores port setting |
 | ADMIN_USERNAME | String 123 by default, max 128 |
 | ADMIN_PASSWORD | Local 123; production 16–1024 letters, digits or `_.,:@%+=!?/-`; common placeholders rejected |
