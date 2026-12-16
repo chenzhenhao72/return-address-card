@@ -1,6 +1,6 @@
 # 退件手记 · Return Address Card
 
-中文 · [English](README.en.md)
+中文 · [English](README.en.md) · [❤️ 赞助作者](docs/sponsor/SPONSOR.md)
 
 **MIT 开源 · v1.0.1 · 完整自部署版** ｜ [本机试用](#快速启动) · [服务器安装](docs/zh-CN/DEPLOY.md) · [备份恢复](docs/zh-CN/BACKUP_RESTORE.md)
 
@@ -95,3 +95,7 @@ bash scripts/smoke-test.sh demo
 原创代码与文档采用 [MIT](LICENSE)，思源黑体沿用 [OFL 1.1](render/assets/LICENSE.txt)，其他依赖见[第三方声明](THIRD_PARTY_NOTICES.md) · 寄件前请人工核对信息。生成图片仅供个人整理，不代表平台凭证。
 
 [OSI](https://opensource.org/osd) · [GitHub Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+
+## [❤️ 赞助作者](docs/sponsor/SPONSOR.md)
+
+如果这个项目帮你节省了时间，欢迎通过微信或支付宝请作者喝杯咖啡。赞助完全自愿，不影响免费使用和自部署。

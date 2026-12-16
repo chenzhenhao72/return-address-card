@@ -1,6 +1,6 @@
 # 退件手记 · Return Address Card
 
-[中文](README.md) · English
+[中文](README.md) · English · [❤️ Sponsor](docs/sponsor/SPONSOR.md)
 
 **MIT · v1.0.1** — Self-hosted edition. Fonts and third-party packages retain their own licenses.
 
@@ -76,3 +76,7 @@ Read [Linux deployment](docs/en/DEPLOY.md). Set a strong separate password and u
 [MIT](LICENSE) · Verify before shipping. Generated cards are personal notes, not platform-issued documents.
 
 [OSI](https://opensource.org/osd) · [GitHub Terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+
+## [❤️ Sponsor](docs/sponsor/SPONSOR.md)
+
+If this project saved you time, you can buy me a coffee via WeChat Pay or Alipay. Sponsorship is optional and self-hosting remains free.
